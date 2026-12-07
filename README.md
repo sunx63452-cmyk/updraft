@@ -6,6 +6,8 @@ Built for the *Cloud9 × JetBrains: Sky's The Limit* hackathon, Category 3 (Even
 
 **Play it:** https://sunx63452-cmyk.github.io/updraft/ · crowd screen: https://sunx63452-cmyk.github.io/updraft/leaderboard.html
 
+**Demo video (2:15):** https://youtu.be/C9mIyQkV9DE
+
 ![Attract screen](docs/screenshots/01-attract.png)
 
 ## What a fan experiences

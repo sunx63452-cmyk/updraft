@@ -1,7 +1,5 @@
 # Devpost submission text (copy into the form)
 
-Replace the YouTube link before submitting.
-
 ---
 
 ## Project name
@@ -68,7 +66,9 @@ javascript, html5, canvas, css, web-audio-api, service-worker, broadcastchannel,
 * https://github.com/sunx63452-cmyk/updraft
 
 ## Video demo link
-https://youtu.be/XXXXXXXX
+https://youtu.be/C9mIyQkV9DE
+
+(2:15, public. The demo flight is flown by the game's built-in test bot, as the video says; see docs/video-script.md.)
 
 ---
 
