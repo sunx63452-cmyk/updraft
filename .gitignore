@@ -1,0 +1,14 @@
+node_modules/
+*.log
+
+# JetBrains: share the project setup (.idea) as build evidence, but not personal workspace state
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/tasks.xml
+.idea/dictionaries/
+.idea/httpRequests/
+
+# OS
+.DS_Store
+Thumbs.db

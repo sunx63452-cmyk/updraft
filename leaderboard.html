@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updraft · Crowd screen</title>
+  <meta name="theme-color" content="#0b1640">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="crowd">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main class="crowd-grid">
+    <header class="crowd-head">
+      <div>
+        <p class="event" id="eventName"></p>
+        <h1 class="logo crowd-logo">UPDRAFT</h1>
+      </div>
+      <div class="head-right">
+        <p id="modeLabel"></p>
+        <p class="clock" id="clock"></p>
+      </div>
+    </header>
+
+    <section class="crowd-board glass">
+      <h2>Today's highest flights</h2>
+      <ol class="board-list" id="board"></ol>
+    </section>
+
+    <section class="crowd-live glass" id="live" aria-live="polite">
+      <p class="live-label" id="liveLabel">Next flyer up!</p>
+      <p class="live-alt"><span id="liveAlt">–</span><small id="liveUnit"></small></p>
+      <p class="live-cloud" id="liveCloud"></p>
+      <div class="live-phases" id="livePhases">
+        <span data-phase="flick">Flick</span><span data-phase="track">Track</span><span data-phase="reflex">Reflex</span>
+      </div>
+      <p class="live-sub" id="liveSub">60 seconds · 3 pro skills · Can you reach Cloud 9?</p>
+    </section>
+
+    <footer class="crowd-stats glass" id="stats"></footer>
+  </main>
+  <p class="fs-hint" id="fsHint">Click anywhere for fullscreen</p>
+  <script type="module" src="src/crowd.js"></script>
+</body>
+</html>

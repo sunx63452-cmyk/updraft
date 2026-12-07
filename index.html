@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Updraft · Flight to Cloud 9</title>
+  <meta name="description" content="A booth-ready 60-second aim and reflex mini game: flick, track and react your way up to Cloud 9.">
+  <meta name="theme-color" content="#0b1640">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="sky" aria-label="Game area"></canvas>
+
+  <section id="attract" class="overlay" aria-label="Start screen">
+    <div class="attract-inner">
+      <p class="event" id="eventName"></p>
+      <h1 class="logo">UPDRAFT</h1>
+      <p class="tagline">60 seconds · 3 pro skills · How high can you fly?</p>
+      <ul class="skills-row">
+        <li><b>Flick</b><span>snap to each orb</span></li>
+        <li><b>Track</b><span>hold your sight on the core</span></li>
+        <li><b>Reflex</b><span>hit storms, spare allies</span></li>
+      </ul>
+      <button id="startBtn" class="cta pulse" type="button">Click or tap to fly</button>
+      <div class="mini-board">
+        <h2 id="attractBoardTitle">Today's highest flights</h2>
+        <ol id="attractBoard"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resKicker">
+    <div class="results-card">
+      <div class="res-main">
+        <p class="kicker" id="resKicker">Flight complete</p>
+        <p class="res-alt"><span id="resAltitude">0</span><small> m</small></p>
+        <p class="res-cloud" id="resCloud"></p>
+        <p class="res-rank" id="resRank"></p>
+        <div class="skills" id="resSkills"></div>
+        <p class="tip" id="resTip"></p>
+      </div>
+      <div class="res-side">
+        <h2>Put your initials on the board</h2>
+        <div class="slots" id="slots" aria-live="polite"><span></span><span></span><span></span></div>
+        <div class="keys" id="keys"></div>
+        <p class="warn" id="initialsWarn" role="alert"></p>
+        <div class="actions">
+          <button id="saveBtn" class="cta" type="button">Save</button>
+          <button id="skipBtn" class="ghost" type="button">Skip</button>
+        </div>
+        <p class="auto" id="autoReturn"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="operator" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="opTitle">
+    <form class="panel" id="opForm" autocomplete="off">
+      <header><h2 id="opTitle">Booth operator</h2><span class="version" id="opVersion"></span></header>
+      <div class="op-pin hidden" id="opPinGate">
+        <label>Operator PIN <input id="opPinEntry" type="password" inputmode="numeric" maxlength="6"></label>
+        <button type="button" id="opPinOk" class="cta small">Unlock</button>
+        <p class="warn" id="opPinWarn"></p>
+      </div>
+      <div class="op-body" id="opBody">
+        <div class="op-stats" id="opStats"></div>
+        <div class="grid">
+          <label>Event name<input id="opEvent" maxlength="40"></label>
+          <label>Round length<select id="opRound"></select></label>
+          <label>Difficulty<select id="opDifficulty"></select></label>
+          <label>New daily board starts at<select id="opRollover"></select></label>
+          <label>Results screen timeout (seconds)<input id="opIdle" type="number" min="8" max="120"></label>
+          <label>Operator PIN (optional)<input id="opPin" inputmode="numeric" maxlength="6" placeholder="none"></label>
+          <label class="check"><input type="checkbox" id="opSound"> Sound effects</label>
+          <label class="check"><input type="checkbox" id="opReduced"> Reduced motion</label>
+        </div>
+        <div class="op-actions">
+          <button type="button" id="opCrowd">Open crowd screen</button>
+          <button type="button" id="opFullscreen">Toggle fullscreen</button>
+          <button type="button" id="opExportToday">Export today (CSV)</button>
+          <button type="button" id="opExportAll">Export all days (CSV)</button>
+          <button type="button" id="opReset" class="danger">Reset today's board…</button>
+        </div>
+        <p class="hint">Open this panel with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>, or tap the top-left corner 5 times on a touch screen. <kbd>F</kbd> fullscreen · <kbd>M</kbd> mute. The game is paused while this panel is open.</p>
+        <p class="hint" id="opErrors"></p>
+      </div>
+      <footer><button type="submit" class="cta small" id="opClose">Done</button></footer>
+    </form>
+  </section>
+
+  <div id="hotspot" aria-hidden="true"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

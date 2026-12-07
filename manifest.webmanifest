@@ -1,0 +1,16 @@
+{
+  "name": "Updraft · Flight to Cloud 9",
+  "short_name": "Updraft",
+  "description": "A booth-ready 60-second aim and reflex mini game.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1640",
+  "theme_color": "#0b1640",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "updraft",
+  "version": "1.0.0",
+  "description": "A booth-ready 60-second aim and reflex mini game: flick, track and react your way up to Cloud 9.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test",
+    "calibrate": "node tools/calibrate.mjs",
+    "soak": "node tools/soak.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

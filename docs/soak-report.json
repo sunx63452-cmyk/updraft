@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-07T14:44:26.684Z",
+  "browser": "msedge.exe",
+  "viewport": "1920x1080",
+  "flights": 153,
+  "acceleratedFlights": 150,
+  "timeScale": 10,
+  "walkaways": 30,
+  "realtimeFlights": 3,
+  "error": null,
+  "minutes": 20.65005,
+  "heapMB": {
+    "afterWarmup": 1.5330657958984375,
+    "end": 1.6806869506835938
+  },
+  "domNodes": {
+    "afterWarmup": 403,
+    "end": 406
+  },
+  "listeners": {
+    "afterWarmup": 56,
+    "end": 56
+  },
+  "frameWorkMs": {
+    "accelerated": {
+      "frames": 243277,
+      "p50": 0.30000001192092896,
+      "p95": 0.5,
+      "p99": 1,
+      "max": 2.9000000953674316
+    },
+    "realtime": {
+      "frames": 48651,
+      "p50": 0.30000001192092896,
+      "p95": 0.4000000059604645,
+      "p99": 0.4000000059604645,
+      "max": 1.100000023841858
+    }
+  },
+  "storedFlights": 153,
+  "crowdScreen": {
+    "rows": 10,
+    "flights": "153"
+  },
+  "pageErrors": {
+    "game": [],
+    "crowd": []
+  },
+  "altitude": {
+    "min": 2551,
+    "max": 9484
+  },
+  "samples": [
+    {
+      "flights": 0,
+      "minutes": 0.03361666666666667,
+      "heapMB": 1.1739578247070312,
+      "nodes": 333,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 10,
+      "minutes": 1.1712,
+      "heapMB": 1.5330657958984375,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 20,
+      "minutes": 2.3094333333333332,
+      "heapMB": 1.6253204345703125,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 30,
+      "minutes": 3.4475666666666664,
+      "heapMB": 1.6750030517578125,
+      "nodes": 405,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 40,
+      "minutes": 4.619033333333333,
+      "heapMB": 1.656402587890625,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 50,
+      "minutes": 5.757016666666667,
+      "heapMB": 1.6581459045410156,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 60,
+      "minutes": 6.8954,
+      "heapMB": 1.6952247619628906,
+      "nodes": 405,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 70,
+      "minutes": 8.06695,
+      "heapMB": 1.6708145141601562,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 80,
+      "minutes": 9.204966666666667,
+      "heapMB": 1.6693840026855469,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 90,
+      "minutes": 10.3428,
+      "heapMB": 1.6997718811035156,
+      "nodes": 405,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 100,
+      "minutes": 11.514116666666666,
+      "heapMB": 1.6853294372558594,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 110,
+      "minutes": 12.651683333333333,
+      "heapMB": 1.6855812072753906,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 120,
+      "minutes": 13.789633333333333,
+      "heapMB": 1.7202720642089844,
+      "nodes": 405,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 130,
+      "minutes": 14.961033333333333,
+      "heapMB": 1.6989021301269531,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 140,
+      "minutes": 16.099516666666666,
+      "heapMB": 1.696533203125,
+      "nodes": 403,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 150,
+      "minutes": 17.2371,
+      "heapMB": 1.7183151245117188,
+      "nodes": 405,
+      "listeners": 56,
+      "documents": 1
+    },
+    {
+      "flights": 153,
+      "minutes": 20.650016666666666,
+      "heapMB": 1.6806869506835938,
+      "nodes": 406,
+      "listeners": 56,
+      "documents": 1
+    }
+  ]
+}
