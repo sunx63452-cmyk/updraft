@@ -3,7 +3,7 @@
 import { APP_VERSION, DIFFICULTIES, ROUND_OPTIONS } from './config.js';
 import { createRng } from './rng.js';
 import { createRun } from './game.js';
-import { createBot } from './bot.js';
+import { createBot, PROFILES } from './bot.js';
 import { createRenderer } from './render.js';
 import { createAudio } from './audio.js';
 import { createLeaderboard, dayKey, modeKey, ANONYMOUS, RUNS_KEY } from './leaderboard.js';
@@ -682,6 +682,9 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !tes
 
 // Hooks for the automated soak test and screenshots (only with ?test in the URL).
 if (testMode) {
+  // Demo recordings: ?test&autopilot=pro lets the built-in bot fly every run you start.
+  const pilot = params.get('autopilot');
+  if (pilot && Object.hasOwn(PROFILES, pilot)) state.autopilotProfile = pilot;
   window.__updraft = {
     get mode() {
       return state.mode;

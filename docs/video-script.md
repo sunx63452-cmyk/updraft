@@ -1,30 +1,47 @@
-# Demo video script (target 2:40, hard limit 3:00)
+# Demo video (final cut: 2:15, hard limit 3:00)
 
-Rules to respect:
+Rules respected:
 * under 3 minutes;
-* show the project running on the device it is built for (a PC browser);
+* shows the project running in the environment it is built for (a PC browser on a booth screen, plus a second "crowd" screen);
 * public on YouTube;
-* no third-party trademarks, logos or copyrighted music. The game's own synthesised sound effects are fine, or use no music.
+* no third-party trademarks, logos or copyrighted music. The only audio is the game's own synthesised sound effects.
 
-Tools:
-* **Clipchamp** (free, built into Windows 11): *Record & create → Screen recording*, then add text captions and trim.
-* Record at 1920×1080 with the browser in fullscreen (`F`).
-* Narration is optional. On-screen captions alone are fine, and they are easier to understand than accented speech. If you narrate, read the "Voice" lines slowly.
+## How it was recorded
 
-| Time | What is on screen | Caption (on screen) | Voice (optional) |
-|---|---|---|---|
-| 0:00–0:10 | Attract screen with the ghost pilot playing in the background | **UPDRAFT · Flight to Cloud 9**<br>A 60-second, booth-proof mini game for Cloud9 events | "This is Updraft, a one-minute mini game built for a Cloud9 booth." |
-| 0:10–0:18 | Click *Click or tap to fly*, countdown 3-2-1 | One click to start. No tutorial, no menus. | "One click and you're flying. There's nothing to read." |
-| 0:18–0:45 | Play the **Flick** layer yourself, with a streak visible | Layer 1 · FLICK: snap to each orb<br>Speed + precision + streak = lift | "Layer one is flicking: hit each orb fast. Streaks shrink the targets, misses cost altitude." |
-| 0:45–1:08 | **Track** layer, the core turns green when locked | Layer 2 · TRACK: hold your sight on the core | "Layer two is tracking: the longer you hold the lock, the faster you climb." |
-| 1:08–1:35 | The Reflex legend (HIT / SPARE), then the **Reflex** layer, ideally one friendly fire | Layer 3 · REFLEX: hit storms, spare allies<br>Friendly fire costs you | "Layer three tests reflex and decisions: hit the storms, spare the allies." |
-| 1:35–1:55 | Results screen: altitude, cloud level, rank, skill bars, tip; type initials | Every fan gets a skill profile + a coaching tip | "Every fan leaves with a skill profile and a tip for their weakest skill, then puts their initials on the board." |
-| 1:55–2:15 | Crowd screen (`leaderboard.html`) on the 2nd monitor or side by side: "NOW FLYING" with altitude counting live, then the top 10 | Crowd screen for a second monitor<br>Live altitude · daily top 10 · no Wi-Fi needed | "A second screen shows the flight live and today's top ten. It works without any network." |
-| 2:15–2:30 | `Ctrl+Shift+O` operator panel: change round length, show *Export today (CSV)* | Operator panel: round length, difficulty, PIN, CSV export | "Staff get an operator panel: round length, difficulty, a PIN and CSV export for daily prizes." |
-| 2:30–2:40 | WebStorm with the project open, `npm test` passing, then `docs/soak-report.md` | Built in WebStorm · 33 tests · soak test: 153 booth cycles, 0 errors | "Built in WebStorm with an AI coding agent, and soak-tested for a full event day." |
-| 2:40–2:45 | Back to the attract screen | **How high can you fly?** | "How high can you fly?" |
+* **OBS Studio** (profile and scene collection "Updraft", 1920×1080, 60 fps, MP4), with two **browser sources**, so there is no browser UI and no desktop in the shot:
+  * *Booth screen*: `http://localhost:5173/?test=1&autopilot=pro`
+  * *Crowd screen*: `http://localhost:5173/leaderboard.html`
 
-Recording tips:
-* Play a few practice runs first. A run at Cloud 5 or higher looks good. You do not need Cloud 9.
-* To show the crowd screen live, open it in a second browser window next to the game (`Win`+`←` / `Win`+`→`), then start a flight.
-* For the WebStorm shot, run the `test` script from the npm tool window so the green test results are visible.
+  Both sources run in the same browser engine, so the crowd screen receives the live flight over `BroadcastChannel`, exactly as on a real two-monitor booth.
+* **Autopilot (disclosed in the video).** `?test=1&autopilot=<casual|gamer|pro|spammer>` makes the game's built-in test bot (`src/bot.js`, the same bot used by the soak test) fly every run. The demo flight is flown by the `pro` bot, and caption 2 says so. Everything else (clicks on *Click or tap to fly*, initials, crowd screen, operator panel) is the real UI.
+* Scenes: *1 Booth screen*, *2 Booth + crowd* (side by side), *3 WebStorm* (window capture of the IDE running the `test` script).
+* **Clipchamp** (built into Windows 11) for the cut and the captions, exported at 1080p.
+
+Source clips:
+* `A-booth-and-crowd.mp4` (2:10): attract screen → flight → results → initials → crowd board → operator panel → attract.
+* `B-webstorm-tests.mp4` (0:37): WebStorm runs the tests, `pass 33 fail 0`.
+
+## Final cut
+
+| Time | On screen | Caption |
+|---|---|---|
+| 0:00–0:06 | Attract screen, today's board | UPDRAFT · a 60-second mini game for Cloud9 event booths |
+| 0:06–0:11 | *Click or tap to fly*, countdown | One click to start. (Demo flown by the built-in test bot.) |
+| 0:11–0:31 | Layer 1, Flick | Layer 1 · FLICK: snap to each orb, fast and precise |
+| 0:31–0:45 | Layer 2, Track | Layer 2 · TRACK: hold your sight on the moving core |
+| 0:45–0:57 | Booth + crowd screen side by side, live altitude | Crowd screen (2nd monitor) follows the flight live |
+| 0:57–1:16 | Layer 3, Reflex | Layer 3 · REFLEX: hit the storms, spare the allies |
+| 1:16–1:29 | Results: altitude, cloud level, rank, skill bars, tip | Every player gets a skill profile and a coaching tip |
+| 1:29–1:37 | Initials entry | Initials go straight onto today's board |
+| 1:37–1:50 | Crowd screen: top 10 and booth stats | Crowd screen: today's top 10 and booth stats, offline |
+| 1:50–1:57 | `Ctrl+Shift+O` operator panel | Staff panel: round length, difficulty, PIN, CSV export |
+| 1:57–2:07 | WebStorm: Run `test`, `pass 33 fail 0` | Built in WebStorm · 33 unit tests passing |
+| 2:07–2:15 | Back to the attract screen | How high can you fly? / sunx63452-cmyk.github.io/updraft |
+
+## Re-recording
+
+1. `npm start` (serves the game on port 5173).
+2. Open OBS with the "Updraft" profile and scene collection, start recording on scene 1 or 2.
+3. In OBS, right-click the *Booth screen* source → *Interact*, click *Click or tap to fly*. The bot flies; type initials on the on-screen keys at the end.
+4. Switch to scene 2 for the crowd screen; press `Ctrl+Shift+O` in the Interact window for the operator panel.
+5. Record the WebStorm clip on scene 3, then cut and caption in Clipchamp.
