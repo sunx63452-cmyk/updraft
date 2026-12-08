@@ -5,8 +5,9 @@ import { PHASES } from './game.js';
 import { cloudName } from './scoring.js';
 import { TUNING } from './config.js';
 import { createRng } from './rng.js';
+import { t } from './i18n.js';
 
-export const FONT = '"Bahnschrift", "Segoe UI", system-ui, -apple-system, sans-serif';
+export const FONT = '"Bahnschrift", "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif';
 
 const SKY = [
   { alt: 0, top: [104, 176, 255], bottom: [255, 214, 179] },
@@ -175,12 +176,12 @@ export function createRenderer(canvas, { reducedMotion = false } = {}) {
           break;
         case 'friendly':
           burst(e.x, e.y, COLORS.ally, 16, e.r * 5);
-          floatText(e.x, e.y - e.r, `Friendly fire ${fmt(e.amount)} m`, COLORS.bad, 24);
+          floatText(e.x, e.y - e.r, t('canvas.friendlyFire', { amount: fmt(e.amount) }), COLORS.bad, 24);
           flash = { a: 0.28, color: [255, 60, 60] };
           shake = 12;
           break;
         case 'spared':
-          floatText(e.x, e.y, `+${fmt(e.amount)} spared`, '#bfe6ff', 18);
+          floatText(e.x, e.y, t('canvas.spared', { amount: fmt(e.amount) }), '#bfe6ff', 18);
           burst(e.x, e.y, '#bfe6ff', 6, 60, 2);
           break;
         case 'expire':
@@ -196,7 +197,7 @@ export function createRenderer(canvas, { reducedMotion = false } = {}) {
         case 'cloud':
           banner = {
             text: cloudName(e.level).toUpperCase(),
-            sub: e.level >= 9 ? 'You made it to Cloud 9!' : 'Climbing…',
+            sub: e.level >= 9 ? t('canvas.cloud9Banner') : t('canvas.climbing'),
             color: e.level >= 9 ? COLORS.gold : COLORS.white,
             age: 0,
             life: e.level >= 9 ? 2.2 : 1.3,
@@ -537,10 +538,10 @@ export function createRenderer(canvas, { reducedMotion = false } = {}) {
     text(`${fmt(shownAlt)} m`, w / 2, h * 0.075, big, { spacing: 1 });
     text(cloudName(view.cloud).toUpperCase(), w / 2, h * 0.075 + big * 0.72, big * 0.3, { color: view.cloud >= 9 ? COLORS.gold : 'rgba(255,255,255,0.85)', spacing: 4 });
     if (view.phaseId === 'flick' && view.segment === 'phase' && view.streak >= 3) {
-      text(`×${view.streak} streak`, w / 2, h * 0.075 + big * 1.15, big * 0.28, { color: COLORS.gold, spacing: 2 });
+      text(t('canvas.streak', { count: view.streak }), w / 2, h * 0.075 + big * 1.15, big * 0.28, { color: COLORS.gold, spacing: 2 });
     }
     const phase = PHASES[view.phase];
-    pill(Math.max(16, w * 0.02), h * 0.06, `${view.phase + 1}/3  ${phase.label.toUpperCase()}`, clamp(m * 0.022, 13, 22));
+    pill(Math.max(16, w * 0.02), h * 0.06, `${view.phase + 1}/3  ${t(phase.label).toUpperCase()}`, clamp(m * 0.022, 13, 22));
 
     // Layer timer
     const rx = w - Math.max(48, w * 0.045);
@@ -565,8 +566,8 @@ export function createRenderer(canvas, { reducedMotion = false } = {}) {
     if (view.segment === 'countdown' || view.segment === 'transition') {
       const t = view.segTime;
       const appear = clamp(t / 0.25, 0, 1);
-      text(phase.title.toUpperCase(), w / 2, h * 0.38, clamp(m * 0.06, 28, 70), { alpha: appear, spacing: 3 });
-      text(phase.hint, w / 2, h * 0.38 + clamp(m * 0.06, 28, 70) * 0.95, clamp(m * 0.028, 16, 30), { alpha: appear, weight: 600 });
+      text(t(phase.title).toUpperCase(), w / 2, h * 0.38, clamp(m * 0.06, 28, 70), { alpha: appear, spacing: 3 });
+      text(t(phase.hint), w / 2, h * 0.38 + clamp(m * 0.06, 28, 70) * 0.95, clamp(m * 0.028, 16, 30), { alpha: appear, weight: 600 });
       if (view.segment === 'countdown') {
         const n = Math.ceil(view.timeLeft);
         const frac = view.timeLeft - Math.floor(view.timeLeft);
@@ -577,13 +578,13 @@ export function createRenderer(canvas, { reducedMotion = false } = {}) {
       }
     }
     if (go > 0 && view.segment === 'phase') {
-      text('GO!', w / 2, h * 0.5, clamp(m * 0.12, 50, 140) * (1 + (0.8 - go) * 0.4), { alpha: clamp(go / 0.5, 0, 1), color: COLORS.gold });
+      text(t('canvas.go'), w / 2, h * 0.5, clamp(m * 0.12, 50, 140) * (1 + (0.8 - go) * 0.4), { alpha: clamp(go / 0.5, 0, 1), color: COLORS.gold });
     }
     if (view.segment === 'phase' && view.segTime < 2.4) {
-      text(phase.hint, w / 2, h * 0.95, clamp(m * 0.026, 15, 28), { alpha: clamp((2.4 - view.segTime) / 0.6, 0, 1), weight: 600 });
+      text(t(phase.hint), w / 2, h * 0.95, clamp(m * 0.026, 15, 28), { alpha: clamp((2.4 - view.segTime) / 0.6, 0, 1), weight: 600 });
     }
     if (view.segment === 'landing' || view.segment === 'done') {
-      text('TIME!', w / 2, h * 0.42, clamp(m * 0.1, 44, 120), { color: COLORS.gold, spacing: 4 });
+      text(t('canvas.time'), w / 2, h * 0.42, clamp(m * 0.1, 44, 120), { color: COLORS.gold, spacing: 4 });
       text(`${fmt(view.altitude)} m · ${cloudName(view.cloud)}`, w / 2, h * 0.54, clamp(m * 0.045, 22, 52));
     }
   }
@@ -595,8 +596,8 @@ export function createRenderer(canvas, { reducedMotion = false } = {}) {
     const fake = (kind, x) => ({ kind, x, y, r, born: -10, ttl: 1e9, spin: 0 });
     drawStorm(fake('storm', w / 2 - r * 3.2), 0);
     drawAlly(fake('ally', w / 2 + r * 3.2), 0);
-    text('HIT', w / 2 - r * 3.2, y + r * 1.9, r * 0.6, { color: '#ffd166' });
-    text('SPARE', w / 2 + r * 3.2, y + r * 1.9, r * 0.6, { color: '#bfe6ff' });
+    text(t('canvas.hit'), w / 2 - r * 3.2, y + r * 1.9, r * 0.6, { color: '#ffd166' });
+    text(t('canvas.spare'), w / 2 + r * 3.2, y + r * 1.9, r * 0.6, { color: '#bfe6ff' });
   }
 
   function drawBanner(dt) {

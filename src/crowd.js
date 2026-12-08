@@ -6,8 +6,8 @@ import { createChannel } from './channel.js';
 import { loadSettings, SETTINGS_KEY } from './settings.js';
 import { createRenderer } from './render.js';
 import { cloudName } from './scoring.js';
-import { DIFFICULTIES } from './config.js';
 import { renderBoardList } from './board-view.js';
+import { setLanguage, t } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -15,6 +15,7 @@ const fmt = (n) => Math.round(n).toLocaleString('en-US');
 const board = createLeaderboard();
 const channel = createChannel('updraft');
 let settings = loadSettings();
+setLanguage(settings.language);
 const renderer = createRenderer($('#sky'), { reducedMotion: settings.reducedMotion });
 
 // The sky behind the board climbs with whoever is flying right now.
@@ -24,20 +25,26 @@ const live = { status: 'idle', altitude: 0, cloud: 0, phase: null, lastTick: 0, 
 const currentMode = () => modeKey(settings.roundSeconds, settings.difficulty);
 const today = () => dayKey(Date.now(), settings.dayRolloverHour);
 
+function applyTranslations() {
+  for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
+  for (const element of document.querySelectorAll('[data-i18n-aria-label]')) element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
+  document.documentElement.lang = settings.language === 'zh' ? 'zh-Hans' : settings.language;
+}
+
 function renderBoard() {
   $('#eventName').textContent = settings.eventName;
-  $('#modeLabel').textContent = `${settings.roundSeconds} s · ${DIFFICULTIES[settings.difficulty].label}`;
+  $('#modeLabel').textContent = `${settings.roundSeconds} s · ${t(`difficulty.${settings.difficulty}`)}`;
   renderBoardList($('#board'), board.top({ day: today(), mode: currentMode(), limit: 10 }), {
     highlight: live.highlight,
-    emptyText: 'The board is empty. First flight takes the crown!',
+    emptyText: t('board.empty'),
   });
   const st = board.stats({ day: today(), mode: currentMode() });
   const recent = board.recent({ day: today(), mode: currentMode(), limit: 6 });
   const cells = [
-    [fmt(st.flights), 'flights today'],
-    [`${fmt(st.average)} m`, 'average altitude'],
-    [fmt(st.cloud9), 'reached Cloud 9'],
-    [recent.length ? recent.map((r) => `${r.initials} ${fmt(r.altitude)} m`).join('  ·  ') : '–', 'latest flights'],
+    [fmt(st.flights), t('crowd.stat.flights')],
+    [`${fmt(st.average)} m`, t('crowd.stat.averageAltitude')],
+    [fmt(st.cloud9), t('crowd.stat.reachedCloud9')],
+    [recent.length ? recent.map((r) => `${r.initials} ${fmt(r.altitude)} m`).join('  ·  ') : '–', t('crowd.stat.latestFlights')],
   ];
   $('#stats').replaceChildren(
     ...cells.map(([v, label], i) => {
@@ -57,24 +64,29 @@ function renderLive() {
   const label = $('#liveLabel');
   const phases = $('#livePhases');
   if (live.status === 'flying') {
-    label.textContent = 'Now flying';
+    label.textContent = t('crowd.nowFlying');
     $('#liveAlt').textContent = fmt(live.altitude);
     $('#liveUnit').textContent = ' m';
     $('#liveCloud').textContent = cloudName(live.cloud);
-    $('#liveSub').textContent = 'Cheer them on!';
+    $('#liveSub').textContent = t('crowd.cheer');
   } else if (live.status === 'landed' && live.landed) {
     const { record, rank } = live.landed;
-    label.textContent = `${record.initials} landed`;
+    label.textContent = t('crowd.landed', { initials: record.initials });
     $('#liveAlt').textContent = fmt(record.altitude);
     $('#liveUnit').textContent = ' m';
     $('#liveCloud').textContent = cloudName(record.cloud);
-    $('#liveSub').textContent = rank ? `#${rank.rank} of ${rank.total} today` : '';
+    $('#liveSub').textContent = rank ? t('crowd.rank', { rank: rank.rank, total: rank.total }) : '';
   } else {
-    label.textContent = 'Next flyer up!';
+    label.textContent = t('crowd.nextFlyer');
     $('#liveAlt').textContent = 'C9';
     $('#liveUnit').textContent = '';
-    $('#liveCloud').textContent = 'Can you reach Cloud 9?';
-    $('#liveSub').textContent = `${settings.roundSeconds} seconds · Flick · Track · Reflex`;
+    $('#liveCloud').textContent = t('crowd.reachCloud9');
+    $('#liveSub').textContent = t('crowd.idlePrompt', {
+      seconds: settings.roundSeconds,
+      flick: t('skill.flick'),
+      track: t('skill.track'),
+      reflex: t('skill.reflex'),
+    });
   }
   phases.classList.toggle('hidden', live.status !== 'flying');
   for (const s of phases.children) s.classList.toggle('on', s.dataset.phase === live.phase);
@@ -121,6 +133,8 @@ channel.on((msg) => {
       break;
     case 'settings':
       settings = loadSettings();
+      setLanguage(settings.language);
+      applyTranslations();
       renderBoard();
       break;
     case 'board-changed':
@@ -139,7 +153,10 @@ window.addEventListener('storage', (e) => {
     renderBoard();
   } else if (e.key === SETTINGS_KEY) {
     settings = loadSettings();
+    setLanguage(settings.language);
+    applyTranslations();
     renderBoard();
+    renderLive();
   }
 });
 
@@ -174,6 +191,7 @@ function frame(now) {
 }
 
 renderer.resize();
+applyTranslations();
 renderBoard();
 renderLive();
 setInterval(renderBoard, 30000); // picks up the daily rollover

@@ -24,23 +24,23 @@
     </header>
 
     <section class="crowd-board glass">
-      <h2>Today's highest flights</h2>
+      <h2 data-i18n="board.todayFlights">Today's highest flights</h2>
       <ol class="board-list" id="board"></ol>
     </section>
 
     <section class="crowd-live glass" id="live" aria-live="polite">
-      <p class="live-label" id="liveLabel">Next flyer up!</p>
+      <p class="live-label" id="liveLabel" data-i18n="crowd.nextFlyer">Next flyer up!</p>
       <p class="live-alt"><span id="liveAlt">–</span><small id="liveUnit"></small></p>
       <p class="live-cloud" id="liveCloud"></p>
       <div class="live-phases" id="livePhases">
-        <span data-phase="flick">Flick</span><span data-phase="track">Track</span><span data-phase="reflex">Reflex</span>
+        <span data-phase="flick" data-i18n="skill.flick">Flick</span><span data-phase="track" data-i18n="skill.track">Track</span><span data-phase="reflex" data-i18n="skill.reflex">Reflex</span>
       </div>
-      <p class="live-sub" id="liveSub">60 seconds · 3 pro skills · Can you reach Cloud 9?</p>
+      <p class="live-sub" id="liveSub" data-i18n="crowd.idleSubtitle">60 seconds · 3 pro skills · Can you reach Cloud 9?</p>
     </section>
 
     <footer class="crowd-stats glass" id="stats"></footer>
   </main>
-  <p class="fs-hint" id="fsHint">Click anywhere for fullscreen</p>
+  <p class="fs-hint" id="fsHint" data-i18n="crowd.fullscreen">Click anywhere for fullscreen</p>
   <script type="module" src="src/crowd.js"></script>
 </body>
 </html>

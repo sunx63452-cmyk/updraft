@@ -5,9 +5,9 @@ import { TUNING, DIFFICULTIES } from './config.js';
 import { clamp, flickLift, trackRate, reflexLift, cloudLevel, skillProfile } from './scoring.js';
 
 export const PHASES = [
-  { id: 'flick', label: 'Flick', title: 'Layer 1 · Flick', hint: 'Click each orb as fast as you can' },
-  { id: 'track', label: 'Track', title: 'Layer 2 · Track', hint: 'Keep your sight on the moving core' },
-  { id: 'reflex', label: 'Reflex', title: 'Layer 3 · Reflex', hint: 'Hit the spiky storms, spare the round allies' },
+  { id: 'flick', label: 'phase.flick.label', title: 'phase.flick.title', hint: 'phase.flick.hint' },
+  { id: 'track', label: 'phase.track.label', title: 'phase.track.title', hint: 'phase.track.hint' },
+  { id: 'reflex', label: 'phase.reflex.label', title: 'phase.reflex.title', hint: 'phase.reflex.hint' },
 ];
 
 const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);

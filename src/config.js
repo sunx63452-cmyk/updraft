@@ -1,6 +1,6 @@
 // Everything an event operator or a designer may want to tune lives here.
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 /** Difficulty presets scale target size, movement speed and reaction windows. */
 export const DIFFICULTIES = {
@@ -13,6 +13,7 @@ export const ROUND_OPTIONS = [45, 60, 90];
 
 export const DEFAULT_SETTINGS = {
   eventName: 'Cloud9 Booth',
+  language: 'en',
   roundSeconds: 60,
   difficulty: 'standard',
   sound: true,

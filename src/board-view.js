@@ -1,9 +1,10 @@
 // Leaderboard rows shared by the attract screen and the crowd screen.
 // Built with textContent only, so nothing typed at the booth can inject markup.
+import { t } from './i18n.js';
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
-export function renderBoardList(list, runs, { highlight = null, emptyText = 'No flights yet today. Be the first to reach Cloud 9!' } = {}) {
+export function renderBoardList(list, runs, { highlight = null, emptyText = t('board.empty') } = {}) {
   list.replaceChildren();
   if (!runs.length) {
     const li = document.createElement('li');

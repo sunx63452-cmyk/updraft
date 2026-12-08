@@ -1,4 +1,5 @@
 import { DEFAULT_SETTINGS, DIFFICULTIES, ROUND_OPTIONS } from './config.js';
+import { LANGUAGES } from './i18n.js';
 
 export const SETTINGS_KEY = 'updraft.v1.settings';
 
@@ -8,6 +9,7 @@ export function normalizeSettings(raw) {
   if (!ROUND_OPTIONS.includes(Number(s.roundSeconds))) s.roundSeconds = DEFAULT_SETTINGS.roundSeconds;
   s.roundSeconds = Number(s.roundSeconds);
   if (!DIFFICULTIES[s.difficulty]) s.difficulty = DEFAULT_SETTINGS.difficulty;
+  if (!Object.hasOwn(LANGUAGES, s.language)) s.language = DEFAULT_SETTINGS.language;
   s.dayRolloverHour = Math.min(12, Math.max(0, Math.round(Number(s.dayRolloverHour) || 0)));
   s.idleSeconds = Math.min(120, Math.max(8, Math.round(Number(s.idleSeconds) || DEFAULT_SETTINGS.idleSeconds)));
   s.eventName = String(s.eventName ?? '').slice(0, 40);

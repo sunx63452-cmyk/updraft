@@ -1,7 +1,7 @@
 // Offline support. The first visit caches the whole app; after that it starts
 // instantly from the cache (even with no network at the venue) and quietly
 // refreshes the cache in the background when a connection is available.
-const CACHE = 'updraft-v1.0.0';
+const CACHE = 'updraft-v1.1.0';
 const APP = [
   './',
   'index.html',
@@ -25,6 +25,7 @@ const APP = [
   'src/channel.js',
   'src/settings.js',
   'src/initials.js',
+  'src/i18n.js',
 ];
 
 self.addEventListener('install', (event) => {

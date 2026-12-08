@@ -1,6 +1,7 @@
 // Pure scoring rules: how far each action lifts you, and how a flight turns
 // into a skill profile. No DOM here, so all of it is unit-tested in Node.
 import { TUNING } from './config.js';
+import { t } from './i18n.js';
 
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
@@ -39,20 +40,20 @@ export function cloudLevel(altitude, step = TUNING.cloudStep) {
 }
 
 export function cloudName(level) {
-  if (level <= 0) return 'Runway';
-  return level >= 9 ? 'Cloud 9' : `Cloud ${level}`;
+  if (level <= 0) return t('cloud.runway');
+  return level >= 9 ? 'Cloud 9' : t('cloud.level', { level });
 }
 
 export const SKILLS = {
-  flick: { label: 'Flick', what: 'speed and accuracy snapping to a new target' },
-  track: { label: 'Track', what: 'keeping your sight on a moving target' },
-  reflex: { label: 'Reflex', what: 'reacting fast and reading friend from foe' },
+  flick: { label: 'skill.flick', what: 'speed and accuracy snapping to a new target' },
+  track: { label: 'skill.track', what: 'keeping your sight on a moving target' },
+  reflex: { label: 'skill.reflex', what: 'reacting fast and reading friend from foe' },
 };
 
 export const TIPS = {
-  flick: 'move your whole arm for the long snaps and let the wrist do the last few pixels.',
-  track: 'watch where the core is heading, not where it is. Smooth beats fast.',
-  reflex: 'read the shape before you click: spiky = storm, round = ally.',
+  flick: 'tip.flick',
+  track: 'tip.track',
+  reflex: 'tip.reflex',
 };
 
 /**
@@ -70,5 +71,6 @@ export function skillProfile(m) {
   };
   for (const k of Object.keys(scores)) scores[k] = Math.round(scores[k]);
   const order = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
-  return { scores, strongest: order[0], weakest: order[order.length - 1], tip: TIPS[order[order.length - 1]] };
+  const weakest = order[order.length - 1];
+  return { scores, strongest: order[0], weakest, tip: t(TIPS[weakest]) };
 }

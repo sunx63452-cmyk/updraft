@@ -10,17 +10,24 @@ import { createLeaderboard, dayKey, modeKey, ANONYMOUS, RUNS_KEY } from './leade
 import { createChannel } from './channel.js';
 import { loadSettings, saveSettings, SETTINGS_KEY } from './settings.js';
 import { sanitizeInitials, isBlocked, INITIALS_LENGTH } from './initials.js';
-import { cloudName, SKILLS } from './scoring.js';
+import { cloudName, SKILLS, TIPS } from './scoring.js';
 import { renderBoardList } from './board-view.js';
+import { LANGUAGES, setLanguage, t } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
 const show = (s) => $(s).classList.remove('hidden');
 const hide = (s) => $(s).classList.add('hidden');
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
+function applyTranslations(root = document) {
+  for (const element of root.querySelectorAll('[data-i18n]')) element.textContent = t(element.dataset.i18n);
+  for (const element of root.querySelectorAll('[data-i18n-aria-label]')) element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
+  document.documentElement.lang = settings.language === 'zh' ? 'zh-Hans' : settings.language;
+}
 const params = new URLSearchParams(location.search);
 const testMode = params.has('test');
 
 let settings = loadSettings();
+setLanguage(settings.language);
 const board = createLeaderboard();
 const channel = createChannel('updraft');
 const audio = createAudio();
@@ -55,6 +62,7 @@ const state = {
 const currentMode = () => modeKey(settings.roundSeconds, settings.difficulty);
 const today = () => dayKey(Date.now(), settings.dayRolloverHour);
 const modeLabel = () => `${settings.roundSeconds} s · ${DIFFICULTIES[settings.difficulty].label}`;
+const translatedModeLabel = () => `${settings.roundSeconds} s · ${t(`difficulty.${settings.difficulty}`)}`;
 const seed = () => (Math.random() * 2 ** 31) >>> 0;
 
 // ---------------------------------------------------------------------------
@@ -70,8 +78,8 @@ function startDemo() {
 function renderAttract() {
   $('#eventName').textContent = settings.eventName;
   const isDefault = settings.roundSeconds === 60 && settings.difficulty === 'standard';
-  $('#attractBoardTitle').textContent = isDefault ? "Today's highest flights" : `Today's highest flights · ${modeLabel()}`;
-  renderBoardList($('#attractBoard'), board.top({ day: today(), mode: currentMode(), limit: 5 }), { highlight: state.highlightId });
+  $('#attractBoardTitle').textContent = isDefault ? t('board.todayFlights') : t('board.todayFlightsMode', { mode: translatedModeLabel() });
+  renderBoardList($('#attractBoard'), board.top({ day: today(), mode: currentMode(), limit: 5 }), { highlight: state.highlightId, emptyText: t('board.empty') });
 }
 
 function showAttract() {
@@ -181,24 +189,23 @@ function finishRun() {
 // ---------------------------------------------------------------------------
 function rankText(rank) {
   if (!rank) return '';
-  if (rank.total === 1) return 'First flight of the day: you set the bar!';
+  if (rank.total === 1) return t('results.rankFirst');
   const pct = Math.round(rank.beat * 100);
-  return `#${rank.rank} of ${rank.total} today · higher than ${pct}% of flyers`;
+  return t('results.rank', { rank: rank.rank, total: rank.total, pct });
 }
 
-function showResults() {
+function renderResultsContent() {
   const { summary, rank } = state.result;
   const m = summary.metrics;
-  $('#resAltitude').textContent = '0';
   const cloudEl = $('#resCloud');
-  cloudEl.textContent = summary.cloud >= 9 ? 'On Cloud 9!' : cloudName(summary.cloud);
+  cloudEl.textContent = summary.cloud >= 9 ? t('results.cloud9') : cloudName(summary.cloud);
   cloudEl.classList.toggle('nine', summary.cloud >= 9);
   $('#resRank').textContent = rankText(rank);
 
   const lines = {
-    flick: m.flickHits ? `${fmt(m.flickMs)} ms per orb · ${Math.round(m.flickAcc * 100)}% accuracy · best streak ${m.bestStreak}` : 'No orbs hit this time',
-    track: `${Math.round(m.trackPct * 100)}% of the time on target`,
-    reflex: m.stormHits ? `${fmt(m.reflexMs)} ms per storm · ${m.friendlyFire} friendly fire` : `No storms hit · ${m.friendlyFire} friendly fire`,
+    flick: m.flickHits ? t('results.metric.flick', { ms: fmt(m.flickMs), accuracy: Math.round(m.flickAcc * 100), streak: m.bestStreak }) : t('results.noOrbs'),
+    track: t('results.metric.track', { pct: Math.round(m.trackPct * 100) }),
+    reflex: m.stormHits ? t('results.metric.reflex', { ms: fmt(m.reflexMs), friendlyFire: m.friendlyFire }) : t('results.noStorms', { friendlyFire: m.friendlyFire }),
   };
   const skillsEl = $('#resSkills');
   skillsEl.replaceChildren();
@@ -207,10 +214,10 @@ function showResults() {
     row.className = 'skill';
     const name = document.createElement('span');
     name.className = 'name';
-    name.textContent = SKILLS[key].label;
+    name.textContent = t(SKILLS[key].label);
     if (key === summary.skills.strongest) {
       const badge = document.createElement('em');
-      badge.textContent = 'Best skill';
+      badge.textContent = t('results.bestSkill');
       name.append(badge);
     }
     const bar = document.createElement('div');
@@ -224,12 +231,17 @@ function showResults() {
     skillsEl.append(row);
     requestAnimationFrame(() => requestAnimationFrame(() => (fill.style.width = `${Math.max(3, summary.skills.scores[key])}%`)));
   }
-  $('#resTip').textContent = `Train next · ${SKILLS[summary.skills.weakest].label}: ${summary.skills.tip}`;
+  $('#resTip').textContent = t('results.tip', { skill: t(SKILLS[summary.skills.weakest].label), tip: t(TIPS[summary.skills.weakest]) });
+  $('#autoReturn').textContent = t('results.nextFlyer', { seconds: Math.max(0, Math.ceil(state.resultsLeft)) });
+}
 
+function showResults() {
+  $('#resAltitude').textContent = '0';
   state.initials = '';
   state.resultsLeft = settings.idleSeconds;
   state.resultsAge = 0;
   $('#initialsWarn').textContent = '';
+  renderResultsContent();
   renderSlots();
   show('#results');
 }
@@ -266,7 +278,7 @@ function saveAndContinue({ anonymous = false } = {}) {
   if (state.mode !== 'results' || !state.result) return;
   let initials = anonymous ? '' : sanitizeInitials(state.initials);
   if (initials && isBlocked(initials)) {
-    $('#initialsWarn').textContent = "Let's pick different letters for the public board.";
+    $('#initialsWarn').textContent = t('results.initialsWarning');
     state.initials = '';
     renderSlots();
     return;
@@ -291,7 +303,7 @@ function resultsTimer(dt) {
   const k = Math.min(1, state.resultsAge / 1.2);
   $('#resAltitude').textContent = fmt(target * (1 - Math.pow(1 - k, 3)));
   state.resultsLeft -= dt;
-  $('#autoReturn').textContent = `Next flyer in ${Math.max(0, Math.ceil(state.resultsLeft))} s`;
+  $('#autoReturn').textContent = t('results.nextFlyer', { seconds: Math.max(0, Math.ceil(state.resultsLeft)) });
   if (state.resultsLeft <= 0) {
     // Nobody is touching the screen: keep what was typed (if it is allowed) and move on.
     const typed = sanitizeInitials(state.initials);
@@ -313,7 +325,8 @@ function buildKeys() {
   del.type = 'button';
   del.className = 'wide';
   del.textContent = '⌫';
-  del.setAttribute('aria-label', 'Delete letter');
+  del.dataset.i18nAriaLabel = 'results.deleteLetter';
+  del.setAttribute('aria-label', t(del.dataset.i18nAriaLabel));
   del.addEventListener('click', backspace);
   keys.append(del);
   $('#saveBtn').addEventListener('click', () => saveAndContinue());
@@ -353,6 +366,7 @@ function fillOperator() {
   $('#opEvent').value = settings.eventName;
   $('#opRound').replaceChildren(...ROUND_OPTIONS.map((s) => new Option(`${s} seconds`, String(s), false, s === settings.roundSeconds)));
   $('#opDifficulty').replaceChildren(...Object.entries(DIFFICULTIES).map(([k, d]) => new Option(d.label, k, false, k === settings.difficulty)));
+  $('#opLanguage').replaceChildren(...Object.entries(LANGUAGES).map(([code, name]) => new Option(name, code, false, code === settings.language)));
   $('#opRollover').replaceChildren(...Array.from({ length: 13 }, (_, hr) => new Option(`${String(hr).padStart(2, '0')}:00`, String(hr), false, hr === settings.dayRolloverHour)));
   $('#opIdle').value = settings.idleSeconds;
   $('#opPin').value = settings.operatorPin;
@@ -386,24 +400,32 @@ function renderOperatorStats() {
 
 function applyOperatorChanges() {
   const before = currentMode();
+  const beforeLanguage = settings.language;
   settings = saveSettings({
     ...settings,
     eventName: $('#opEvent').value.trim(),
     roundSeconds: Number($('#opRound').value),
     difficulty: $('#opDifficulty').value,
+    language: $('#opLanguage').value,
     dayRolloverHour: Number($('#opRollover').value),
     idleSeconds: Number($('#opIdle').value),
     operatorPin: $('#opPin').value,
     sound: $('#opSound').checked,
     reducedMotion: $('#opReduced').checked,
   });
+  setLanguage(settings.language);
+  const languageChanged = beforeLanguage !== settings.language;
+  if (languageChanged) {
+    applyTranslations();
+    if ($('#initialsWarn').textContent) $('#initialsWarn').textContent = t('results.initialsWarning');
+  }
   audio.setEnabled(settings.sound);
   renderer.setReducedMotion(settings.reducedMotion || prefersReduced);
   renderOperatorStats();
   if (state.mode === 'attract') {
     renderAttract();
     if (before !== currentMode()) startDemo();
-  }
+  } else if (state.mode === 'results' && languageChanged) renderResultsContent();
   channel.post({ type: 'settings', mode: currentMode(), event: settings.eventName });
 }
 
@@ -585,8 +607,14 @@ function bindInput() {
       if (state.mode === 'attract') renderAttract();
     } else if (e.key === SETTINGS_KEY) {
       settings = loadSettings();
+      setLanguage(settings.language);
+      applyTranslations();
       audio.setEnabled(settings.sound);
       if (state.mode === 'attract') renderAttract();
+      else if (state.mode === 'results') {
+        renderResultsContent();
+        if ($('#initialsWarn').textContent) $('#initialsWarn').textContent = t('results.initialsWarning');
+      }
     }
   });
 }
@@ -670,6 +698,7 @@ function workStats() {
 buildKeys();
 buildOperator();
 bindInput();
+applyTranslations();
 onResize();
 showAttract();
 requestAnimationFrame(frame);
