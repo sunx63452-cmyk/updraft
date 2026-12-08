@@ -30,9 +30,10 @@ A whole visit, from the first click to the initials, takes about 1.5 minutes, so
 |---|---|
 | Venue Wi-Fi is unreliable | Plain static files. After one visit it works fully offline as an installable app (service worker), and the leaderboard is stored locally. |
 | Fans should watch while they wait | `leaderboard.html` is a crowd screen for a second monitor. It shows today's top 10, the current flight's altitude live (its sky climbs with the player) and booth stats. It updates over `BroadcastChannel`, so it needs no network at all. |
-| Staff need control without a keyboard | Operator panel (`Ctrl+Shift+O`, or tap the top-left corner 5 times) with event name, round length (45/60/90 s), difficulty, daily board rollover hour, optional PIN, CSV export and board reset. |
+| Staff need control without a keyboard | Operator panel (`Ctrl+Shift+O`, or tap the top-left corner 5 times) with event name, round length (45/60/90 s), difficulty, language, daily board rollover hour, optional PIN, CSV export and board reset. |
 | Line throughput | 60-second rounds, no tutorial screens (a hit/spare legend teaches Reflex in 1.6 s), and auto-save and auto-reset after the results screen. |
 | Different crowds | Chill / Standard / Pro difficulty. Each mode and day gets its own board, so rankings stay fair. |
+| International events | Everything a fan or spectator reads is available in **English, French and Simplified Chinese**. Staff pick the language in the operator panel and the crowd screen follows. |
 | Must survive a full day | Object pools (no per-frame allocations), a self-recovering main loop, and kiosk hardening (no context menu, drag or pinch zoom; keeps the screen awake). Verified with an automated soak test, see below. |
 | Privacy (GDPR) | No names, emails or accounts: only three initials, stored on the booth machine. |
 | Accessibility | Mouse, touch and pen. Targets differ by shape *and* colour (colour-blind safe). Reduced-motion option and no strobing. Sound is optional. |
@@ -45,7 +46,7 @@ A whole visit, from the first click to the initials, takes about 1.5 minutes, so
   * JS heap flat at about 1.7 MB after GC, DOM and listener counts flat
   * real-time frame work p99 0.4 ms (the budget is 16.7 ms)
 * **Calibration.** `node tools/calibrate.mjs` flies 300 simulated flights per player profile (see [METHODOLOGY.md](METHODOLOGY.md)). Median results: casual fan Cloud 3, regular gamer Cloud 6, pro Cloud 8, and 43% of pro flights reach Cloud 9. A button masher scores 0.
-* **Unit tests.** `npm test` runs 33 tests (Node's built-in test runner) on the game rules, scoring, leaderboard, CSV export, initials filter and settings.
+* **Unit tests.** `npm test` runs 39 tests (Node's built-in test runner) on the game rules, scoring, leaderboard, CSV export, initials filter, settings and translations (every language has the same keys and placeholders).
 
 ## Run it
 
@@ -53,7 +54,7 @@ No build step and no dependencies. You need any modern browser; Node 22+ is need
 
 | Where | How |
 |---|---|
-| WebStorm | Open the folder, right-click `index.html` → *Open in → Browser* (built-in web server). Run tests with the `test` npm script. |
+| WebStorm | Open the folder and use the shared run configurations: *Play: booth server*, *Tests: all*, *Balance: calibrate*, *Soak: booth cycles*. |
 | Any machine with Node | `npm start`, then open http://localhost:5173 (crowd screen: `/leaderboard.html`) |
 | Booth machine, offline | Open the GitHub Pages link once while online, then *Install app* from the browser menu. It now runs without a network. |
 
@@ -77,15 +78,18 @@ src/audio.js       synthesised sound effects (Web Audio, no audio files)
 src/leaderboard.js offline board, daily rollover, ranking, CSV export
 src/main.js        booth controller: attract → flight → results, operator panel
 src/crowd.js       crowd screen
+src/i18n.js        English, French and Simplified Chinese strings + t()
 sw.js              offline cache
 tools/             calibrate, soak test, screenshots, static server, tiny DevTools client
 tests/             node:test unit tests
+AGENTS.md          rules for AI coding agents working on this repo
+docs/tasks/        task specs handed to agents (with the prompt used)
 ```
 
 ## Credits
 
 * All code, art (drawn in code) and sound (synthesised in code) are original to this project. It uses no third-party assets, libraries, fonts or music.
-* Built by a solo entrant with AI assistance. See [AI_SHOWCASE.md](AI_SHOWCASE.md) for how the build worked and which tools did what.
+* Built by a solo entrant with AI assistance: Claude (Anthropic) wrote most of the code, and Junie (JetBrains) built the translated UI in WebStorm. See [AI_SHOWCASE.md](AI_SHOWCASE.md) for how the build worked and which tools did what.
 * Cloud9 and JetBrains are trademarks of their respective owners. This is an unofficial hackathon entry.
 
 ## License

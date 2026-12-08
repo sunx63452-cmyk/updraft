@@ -32,6 +32,7 @@ Booth lines are long, Wi-Fi is bad, and the crowd mixes pros with people who hav
   * event name, round length (45/60/90 s), difficulty (Chill/Standard/Pro), daily board rollover hour, optional PIN;
   * CSV export for daily prizes, and board reset;
   * one click to open the crowd screen on the second monitor.
+* **Three languages**: everything a fan or spectator reads is available in English, French and Simplified Chinese, switched from the operator panel; the crowd screen follows.
 * **Booth-proof**: works offline as an installable web app, resets and saves on its own when a fan walks away, recovers from errors, and blocks context menu, drag and pinch zoom. It keeps no personal data, only three initials.
 
 ### How I built it
@@ -40,10 +41,12 @@ Booth lines are long, Wi-Fi is bad, and the crowd mixes pros with people who hav
 * **Calibration by simulation.** Simulated players (reaction time + Fitts' law + aim scatter) fly 300 flights per profile. Medians: casual fan Cloud 3, regular gamer Cloud 6, pro Cloud 8 (43% of pro flights reach Cloud 9), button masher 0 m. These targets are unit tests.
 * **Soak test.** A zero-dependency DevTools Protocol client plays complete booth cycles in a real browser with the crowd screen open. Results: 153 cycles, 0 errors, heap flat at about 1.7 MB, real-time frame work p99 0.4 ms.
 * Developed with an AI coding agent (Claude), which at my request also operated **WebStorm** on my computer: the project was opened, tested and shared to GitHub from WebStorm. See *Tooling* below and AI_SHOWCASE.md.
+* **Two agents, one review loop.** For v1.1.0, Claude wrote a task spec and house rules (`AGENTS.md`), JetBrains' agent **Junie** built the three-language UI inside WebStorm, and Claude reviewed the diff and ran the game in every language before anything was committed.
 
 ### Challenges I ran into
 * **Balancing for everyone.** Early tuning left casual fans at Cloud 2 and a huge gap to pros. Simulation let me flatten the curve so every fan sees several level-ups while Cloud 9 stays special.
 * **A bug no human would catch.** On the frame a target spawns, the pop-in animation produced a radius of −2·10⁻¹⁶ (floating-point rounding). The canvas threw and the safety net ended the flight. The soak test found it; the fix was a clamp, plus a rule that drawing errors can cost one frame but never a flight.
+* **Green tests, broken countdown.** Junie's translation work passed all 38 tests, but the countdown code already had a local variable named `t`, which hid the new translation function `t()` and made the countdown title throw on every frame. Review caught it before it was committed; a new test now guards against it.
 * **Making the crowd screen work with zero network.** `BroadcastChannel` + `localStorage` between two windows of the same browser, with a watchdog for a game window that closes mid-flight.
 
 ### Accomplishments that I'm proud of
@@ -56,10 +59,10 @@ Give an AI measurable goals and ask it to build the tools that check its own wor
 ### What's next for Updraft
 * Optional GRID data mode: replay real pro-match moments as Reflex scenarios.
 * Head-to-head mode for two stations, with the crowd screen showing both climbs.
-* Localised UI (French, Spanish, Chinese, Korean) for international events.
+* More languages (Spanish, Korean, Portuguese). Adding one is a single string catalog, and the tests already check it has every key.
 
 ## Built with
-javascript, html5, canvas, css, web-audio-api, service-worker, broadcastchannel, node.js, webstorm, claude
+javascript, html5, canvas, css, web-audio-api, service-worker, broadcastchannel, node.js, webstorm, junie, jetbrains-air, claude
 
 ## "Try it out" links
 * https://sunx63452-cmyk.github.io/updraft/
@@ -88,8 +91,10 @@ https://youtu.be/C9mIyQkV9DE
   * opened the project (the `.idea` folder is committed as evidence);
   * ran the unit tests (33/33 passing) and the calibration tool from the Run tool window;
   * opened the booth screen and the crowd screen in Chrome through WebStorm's built-in web server;
-  * published the repository with the GitHub integration (*Share Project on GitHub*).
-* **AI coding agent.** Claude (Anthropic) wrote the code to my brief and operated the tools. How I directed and checked it is described in AI_SHOWCASE.md.
+  * published the repository with the GitHub integration (*Share Project on GitHub*);
+  * four shared run configurations (*Play*, *Tests*, *Balance*, *Soak*) give every agent and person the same one-click checks.
+* **Junie in JetBrains Air (inside WebStorm).** JetBrains' coding agent built v1.1.0, the English/French/Chinese UI, from a written task spec and the repo's `AGENTS.md` rules. It changed 11 files, added its own tests and verified them with the *Tests: all* run configuration (38/38). Its commit is kept exactly as it left it, and the review fix is a separate commit.
+* **AI coding agent.** Claude (Anthropic) wrote most of the code to my brief, operated the tools, wrote Junie's task and reviewed its work. How I directed and checked both agents is described in AI_SHOWCASE.md.
 
 ## Bonus prize link
 https://github.com/sunx63452-cmyk/updraft/blob/main/AI_SHOWCASE.md
