@@ -119,7 +119,7 @@ export const STRINGS = {
     'phase.reflex.label': 'Réflexes',
     'phase.reflex.title': 'Étape 3 · Réflexes',
     'phase.reflex.hint': 'Touche les tempêtes pointues, épargne les alliés ronds',
-    'canvas.go': 'PARTEZ !',
+    'canvas.go': 'C\'EST PARTI !',
     'canvas.time': 'TERMINÉ !',
     'canvas.streak': 'Série ×{count}',
     'canvas.hit': 'TOUCHE',

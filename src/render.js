@@ -41,8 +41,8 @@ function skyAt(alt) {
     const a = SKY[i];
     const b = SKY[i + 1];
     if (alt <= b.alt) {
-      const t = ramp(alt, a.alt, b.alt);
-      return { top: mix(a.top, b.top, t), bottom: mix(a.bottom, b.bottom, t) };
+      const k = ramp(alt, a.alt, b.alt);
+      return { top: mix(a.top, b.top, k), bottom: mix(a.bottom, b.bottom, k) };
     }
   }
   const last = SKY[SKY.length - 1];
@@ -564,8 +564,7 @@ export function createRenderer(canvas, { reducedMotion = false } = {}) {
     const m = Math.min(w, h);
     const phase = PHASES[view.phase];
     if (view.segment === 'countdown' || view.segment === 'transition') {
-      const t = view.segTime;
-      const appear = clamp(t / 0.25, 0, 1);
+      const appear = clamp(view.segTime / 0.25, 0, 1);
       text(t(phase.title).toUpperCase(), w / 2, h * 0.38, clamp(m * 0.06, 28, 70), { alpha: appear, spacing: 3 });
       text(t(phase.hint), w / 2, h * 0.38 + clamp(m * 0.06, 28, 70) * 0.95, clamp(m * 0.028, 16, 30), { alpha: appear, weight: 600 });
       if (view.segment === 'countdown') {
